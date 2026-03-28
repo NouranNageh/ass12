@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>GameHub - OOP & API Project</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Orbitron:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a2a 0%, #0f0f1f 100%);
+            font-family: 'Inter', sans-serif;
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 1.5rem;
+        }
+
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .hero h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .hero h1 i {
+            background: none;
+            color: #ff6b6b;
+        }
+        .hero p {
+            color: #a0a0c0;
+            margin-top: 10px;
+        }
+
+        .section {
+            transition: all 0.3s ease;
+        }
+        .hidden-section {
+            display: none;
+        }
+
+        .games-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            gap: 1rem;
+        }
+        .games-header h2 {
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .filter-group {
+            display: flex;
+            gap: 12px;
+            background: rgba(30, 30, 60, 0.5);
+            padding: 5px 15px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+        }
+        .filter-group select {
+            background: #1e1e3a;
+            border: 1px solid #4a4a7a;
+            padding: 8px 20px;
+            border-radius: 40px;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 1.8rem;
+        }
+        .game-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(78, 205, 196, 0.2);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        .game-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: #4ecdc4;
+            box-shadow: 0 15px 35px rgba(78, 205, 196, 0.3);
+        }
+        .game-img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            background: #0f0f1f;
+        }
+        .game-info {
+            padding: 1.2rem;
+        }
+        .game-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+        .game-meta {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 10px 0;
+        }
+        .game-category {
+            background: rgba(78, 205, 196, 0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #4ecdc4;
+        }
+        .game-rating {
+            background: rgba(255, 107, 107, 0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            color: #ff6b6b;
+        }
+        .game-date {
+            font-size: 0.7rem;
+            color: #a0a0c0;
+            margin-top: 8px;
+        }
+
+        .details-container {
+            background: linear-gradient(135deg, #1a1a2e, #0f0f1f);
+            border-radius: 30px;
+            padding: 2rem;
+            border: 1px solid rgba(78, 205, 196, 0.3);
+        }
+        .back-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-bottom: 2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s;
+        }
+        .back-btn:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+        .game-detail-card {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .detail-img {
+            flex: 1;
+            min-width: 250px;
+        }
+        .detail-img img {
+            width: 100%;
+            border-radius: 25px;
+            border: 2px solid #4ecdc4;
+        }
+        .detail-info {
+            flex: 2;
+        }
+        .detail-info h2 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+        .detail-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 1.5rem 0;
+        }
+        .meta-badge {
+            background: rgba(78, 205, 196, 0.15);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(78, 205, 196, 0.3);
+        }
+        .detail-description {
+            line-height: 1.8;
+            color: #d0d0ff;
+            margin: 1.5rem 0;
+        }
+        .game-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #4ecdc4, #45b7d1);
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: 700;
+            margin-top: 1rem;
+            transition: 0.3s;
+        }
+        .game-link:hover {
+            transform: scale(1.05);
+        }
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            font-size: 1.2rem;
+            color: #4ecdc4;
+        }
+        .error-msg {
+            background: rgba(255, 107, 107, 0.2);
+            border-left: 4px solid #ff6b6b;
+            padding: 1rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            color: #6c6c8c;
+            font-size: 0.85rem;
+        }
+        @media (max-width: 768px) {
+            body { padding: 1rem; }
+            .hero h1 { font-size: 1.6rem; }
+            .detail-info h2 { font-size: 1.5rem; }
+            .details-container { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="hero">
+        <h1><i class="fas fa-gamepad"></i> Game Vault <i class="fas fa-ghost"></i></h1>
+        <p>Explore amazing games • Click any game to see details</p>
+    </div>
+
+    <!-- GAMES SECTION -->
+    <div id="gamesSection" class="section">
+        <div class="games-header">
+            <h2><i class="fas fa-crown"></i> All Games</h2>
+            <div class="filter-group">
+                <i class="fas fa-filter"></i>
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="mmorpg">MMORPG</option>
+                    <option value="shooter">Shooter</option>
+                    <option value="strategy">Strategy</option>
+                    <option value="action">Action</option>
+                    <option value="racing">Racing</option>
+                    <option value="sports">Sports</option>
+                </select>
+            </div>
+        </div>
+        <div id="gamesGridContainer" class="games-grid">
+            <div class="loading"><i class="fas fa-spinner fa-pulse"></i> Loading games...</div>
+        </div>
+    </div>
+
+    <!-- DETAILS SECTION (hidden initially) -->
+    <div id="detailsSection" class="section hidden-section">
+        <button id="backToGamesBtn" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Games</button>
+        <div id="detailsContent"></div>
+    </div>
+    <footer>⚡ Powered by FreeToGame API | OOP Architecture</footer>
+</div>
+
+<script>
+    // ======================= OOP ARCHITECTURE =======================
+    
+    // API Service Class
+    class GameAPI {
+        constructor() {
+            // Using reliable FreeToGame API (CORS enabled)
+            this.baseURL = 'https://www.freetogame.com/api/games';
+        }
+        
+        async fetchGames(category = 'all') {
+            try {
+                let url = this.baseURL;
+                if (category && category !== 'all') {
+                    url = `${this.baseURL}?category=${category}`;
+                }
+                
+                const response = await fetch(url);
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                const data = await response.json();
+                return data;
+            } catch (error) {
+                console.error("API fetch error:", error);
+                // Fallback data if API fails
+                return this.getFallbackGames(category);
+            }
+        }
+        
+        async fetchGameById(gameId) {
+            try {
+                const url = `https://www.freetogame.com/api/game?id=${gameId}`;
+                const response = await fetch(url);
+                if (!response.ok) throw new Error(`Failed to fetch game details`);
+                const data = await response.json();
+                return data;
+            } catch (error) {
+                console.error("Detail fetch error:", error);
+                return this.getFallbackGameDetails(gameId);
+            }
+        }
+        
+        getFallbackGames(category) {
+            const games = [
+                { id: 1, title: "The Witcher 3", genre: "RPG", thumbnail: "https://images.igdb.com/igdb/image/upload/t_cover_big/co1wyy.jpg", release_date: "2015", platform: "PC, PS4, Xbox", rating: 4.8, short_description: "Open world fantasy RPG with deep storytelling" },
+                { id: 2, title: "Grand Theft Auto V", genre: "Action", thumbnail: "https://images.igdb.com/igdb/image/upload/t_cover_big/co1t0f.jpg", release_date: "2013", platform: "PC, PS4, Xbox", rating: 4.7, short_description: "Open world action-adventure game" },
+                { id: 3, title: "God of War", genre: "Action", thumbnail: "https://images.igdb.com/igdb/image/upload/t_cover_big/co1y0c.jpg", release_date: "2018", platform: "PS4, PC", rating: 4.9, short_description: "Epic Norse mythology adventure" },
+                { id: 4, title: "Cyberpunk 2077", genre: "RPG", thumbnail: "https://images.igdb.com/igdb/image/upload/t_cover_big/co1y0f.jpg", release_date: "2020", platform: "PC, PS5, Xbox", rating: 4.2, short_description: "Open world sci-fi RPG" },
+                { id: 5, title: "Valorant", genre: "Shooter", thumbnail: "https://images.igdb.com/igdb/image/upload/t_cover_big/co2k9a.jpg", release_date: "2020", platform: "PC", rating: 4.5, short_description: "Competitive tactical shooter" },
+                { id: 6, title: "Minecraft", genre: "Adventure", thumbnail: "https://images.igdb.com/igdb/image/upload/t_cover_big/co1q7n.jpg", release_date: "2011", platform: "All Platforms", rating: 4.9, short_description: "Sandbox building adventure" },
+                { id: 7, title: "Call of Duty: Warzone", genre: "Shooter", thumbnail: "https://images.igdb.com/igdb/image/upload/t_cover_big/co1yv0.jpg", release_date: "2020", platform: "PC, PS4, Xbox", rating: 4.3, short_description: "Battle royale shooter" },
+                { id: 8, title: "League of Legends", genre: "Strategy", thumbnail: "https://images.igdb.com/igdb/image/upload/t_cover_big/co1q8k.jpg", release_date: "2009", platform: "PC", rating: 4.6, short_description: "MOBA strategy game" }
+            ];
+            
+            if (category !== 'all') {
+                return games.filter(game => 
+                    game.genre.toLowerCase().includes(category.toLowerCase())
+                );
+            }
+            return games;
+        }
+        
+        getFallbackGameDetails(gameId) {
+            const games = this.getFallbackGames('all');
+            const game = games.find(g => g.id == gameId);
+            if (game) return game;
+            return this.getFallbackGames('all')[0];
+        }
+    }
+    
+    // UI Renderer Class
+    class UIRenderer {
+        static renderGamesList(games, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            if (!games || games.length === 0) {
+                container.innerHTML = `<div class="error-msg"><i class="fas fa-exclamation-triangle"></i> No games found in this category</div>`;
+                return;
+            }
+            
+            let cardsHtml = '';
+            games.forEach(game => {
+                const imgUrl = game.thumbnail || 'https://placehold.co/400x200/1a1a2e/4ecdc4?text=Game+Image';
+                const rating = game.rating || (Math.random() * 2 + 3).toFixed(1);
+                cardsHtml += `
+                    <div class="game-card" data-game-id="${game.id}">
+                        <img class="game-img" src="${imgUrl}" alt="${game.title}" onerror="this.src='https://placehold.co/400x200/1a1a2e/4ecdc4?text=Game'">
+                        <div class="game-info">
+                            <div class="game-title">${this.escapeHtml(game.title)}</div>
+                            <div class="game-meta">
+                                <span class="game-category"><i class="fas fa-tag"></i> ${game.genre || 'Game'}</span>
+                                <span class="game-rating"><i class="fas fa-star"></i> ${rating}</span>
+                            </div>
+                            <div class="game-date"><i class="far fa-calendar-alt"></i> ${game.release_date || '2024'}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = cardsHtml;
+            
+            // Attach click event to each card
+            document.querySelectorAll('.game-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    const gameId = card.getAttribute('data-game-id');
+                    if (window.appController) {
+                        window.appController.showGameDetails(gameId);
+                    }
+                });
+            });
+        }
+        
+        static renderGameDetails(game, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            const imgUrl = game.thumbnail || 'https://placehold.co/600x400/1a1a2e/4ecdc4?text=Game+Art';
+            const description = game.short_description || game.description || `Experience the amazing world of ${game.title}. This game offers unique gameplay and exciting adventures.`;
+            
+            const html = `
+                <div class="game-detail-card">
+                    <div class="detail-img">
+                        <img src="${imgUrl}" alt="${game.title}">
+                    </div>
+                    <div class="detail-info">
+                        <h2>${this.escapeHtml(game.title)}</h2>
+                        <div class="detail-meta">
+                            <span class="meta-badge"><i class="fas fa-gamepad"></i> ${game.genre || 'Action'}</span>
+                            <span class="meta-badge"><i class="fas fa-desktop"></i> ${game.platform || 'PC, Consoles'}</span>
+                            <span class="meta-badge"><i class="fas fa-calendar"></i> ${game.release_date || '2024'}</span>
+                            <span class="meta-badge"><i class="fas fa-star"></i> Rating: ${game.rating || '4.5'}</span>
+                        </div>
+                        <div class="detail-description">
+                            <p>${this.escapeHtml(description)}</p>
+                        </div>
+                        <a href="${game.game_url || '#'}" target="_blank" class="game-link" ${!game.game_url ? 'style="opacity:0.6;cursor:default;"' : ''}>
+                            <i class="fas fa-play"></i> Play Now
+                        </a>
+                    </div>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+        
+        static showLoading(containerId, message = 'Loading...') {
+            const container = document.getElementById(containerId);
+            if (container) {
+                container.innerHTML = `<div class="loading"><i class="fas fa-spinner fa-pulse"></i> ${message}</div>`;
+            }
+        }
+        
+        static escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+    }
+    
+    // Games Manager Class
+    class GamesManager {
+        constructor(api) {
+            this.api = api;
+            this.currentGames = [];
+        }
+        
+        async loadGames(category = 'all') {
+            UIRenderer.showLoading('gamesGridContainer', 'Loading games...');
+            try {
+                const games = await this.api.fetchGames(category);
+                this.currentGames = games;
+                UIRenderer.renderGamesList(games, 'gamesGridContainer');
+                return games;
+            } catch (error) {
+                console.error(error);
+                UIRenderer.renderGamesList([], 'gamesGridContainer');
+                return [];
+            }
+        }
+    }
+    
+    // Details Manager Class
+    class DetailsManager {
+        constructor(api) {
+            this.api = api;
+        }
+        
+        async displayGameDetails(gameId) {
+            UIRenderer.showLoading('detailsContent', 'Fetching game details...');
+            try {
+                const gameDetails = await this.api.fetchGameById(gameId);
+                UIRenderer.renderGameDetails(gameDetails, 'detailsContent');
+            } catch (error) {
+                document.getElementById('detailsContent').innerHTML = `<div class="error-msg"><i class="fas fa-exclamation-circle"></i> Failed to load game details</div>`;
+            }
+        }
+    }
+    
+    // Main App Controller
+    class AppController {
+        constructor() {
+            this.api = new GameAPI();
+            this.gamesManager = new GamesManager(this.api);
+            this.detailsManager = new DetailsManager(this.api);
+            
+            this.gamesSection = document.getElementById('gamesSection');
+            this.detailsSection = document.getElementById('detailsSection');
+            this.backBtn = document.getElementById('backToGamesBtn');
+            this.categorySelect = document.getElementById('categoryFilter');
+            
+            this.init();
+        }
+        
+        async init() {
+            await this.gamesManager.loadGames('all');
+            this.showGamesSection();
+            
+            if (this.backBtn) {
+                this.backBtn.addEventListener('click', () => this.showGamesSection());
+            }
+            
+            if (this.categorySelect) {
+                this.categorySelect.addEventListener('change', async (e) => {
+                    await this.gamesManager.loadGames(e.target.value);
+                });
+            }
+            
+            window.appController = this;
+        }
+        
+        showGamesSection() {
+            this.gamesSection.classList.remove('hidden-section');
+            this.detailsSection.classList.add('hidden-section');
+        }
+        
+        showDetailsSection() {
+            this.gamesSection.classList.add('hidden-section');
+            this.detailsSection.classList.remove('hidden-section');
+        }
+        
+        async showGameDetails(gameId) {
+            this.showDetailsSection();
+            await this.detailsManager.displayGameDetails(gameId);
+        }
+    }
+    
+    // Start the application
+    document.addEventListener('DOMContentLoaded', () => {
+        new AppController();
+    });
+</script>
+</body>
+</html>
